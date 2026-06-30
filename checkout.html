@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout — N'Charm Store</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+</head>
+<body>
+
+<header>
+  <div class="logo">Toko N'Charm</div>
+  <nav>
+    <a href="index.html#beranda">Beranda</a>
+    <a href="index.html#produk">Produk</a>
+    <a href="index.html#kategori">Kategori</a>
+    <a href="index.html#footer">Kontak</a>
+  </nav>
+  <a class="cart-btn" href="index.html">⬅ Kembali Belanja</a>
+</header>
+
+<section class="checkout-page">
+  <h2>Checkout 🛍️</h2>
+
+  <div class="checkout-wrap">
+    <!-- Ringkasan Pesanan -->
+    <div class="checkout-summary">
+      <h3>Ringkasan Pesanan</h3>
+      <div id="checkout-items"></div>
+      <div class="checkout-row"><span>Subtotal</span><span id="checkout-subtotal">Rp 0</span></div>
+      <div class="checkout-row"><span>Ongkos Kirim</span><span id="checkout-ongkir">Rp 10.000</span></div>
+      <div class="checkout-row checkout-grandtotal-row"><span>Total</span><strong id="checkout-grandtotal">Rp 0</strong></div>
+    </div>
+
+    <!-- Form Checkout -->
+    <div class="checkout-form-wrap" id="checkout-form-wrap">
+      <h3>Data Pengiriman</h3>
+      <form id="checkout-form" novalidate>
+        <label for="nama">Nama Lengkap</label>
+        <input type="text" id="nama" name="nama" placeholder="Naila Fauziah" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="nama@email.com" required />
+
+        <label for="telp">Nomor Telepon</label>
+        <input type="tel" id="telp" name="telp" placeholder="0812xxxxxxx" required />
+
+        <label for="alamat">Alamat Lengkap</label>
+        <textarea id="alamat" name="alamat" rows="3" placeholder="Jl. ..., Kota, Kode Pos" required></textarea>
+
+        <label>Metode Pembayaran</label>
+        <div class="payment-options">
+          <label class="payment-option">
+            <input type="radio" name="payment" value="QRIS (Midtrans)" />
+            <span>QRIS via Midtrans</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="Transfer Bank (Midtrans VA)" />
+            <span>Transfer Bank (Virtual Account)</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="COD" />
+            <span>Bayar di Tempat (COD)</span>
+          </label>
+        </div>
+
+        <p id="checkout-error" class="checkout-error" style="display:none;"></p>
+
+        <button type="submit" class="btn-hero" style="width:100%;border:none;margin-top:10px;">Bayar Sekarang</button>
+      </form>
+    </div>
+
+    <!-- Sukses -->
+    <div class="checkout-success" id="checkout-success" style="display:none;">
+      <div class="success-icon">✅</div>
+      <h3>Pembayaran Berhasil Disimulasikan!</h3>
+      <p>Ini adalah <strong>simulasi payment gateway (dummy)</strong> untuk keperluan tugas akademik. Tidak ada transaksi nyata yang terjadi.</p>
+      <div class="success-detail">
+        <p>No. Pesanan: <strong id="success-orderid"></strong></p>
+        <p>Total Dibayar: <strong id="success-total"></strong></p>
+        <p>Metode: <strong id="success-method"></strong></p>
+      </div>
+      <a href="index.html" class="btn-hero">Kembali ke Beranda</a>
+    </div>
+  </div>
+</section>
+
+<footer id="footer">
+  <p><strong>Toko N'Charm</strong></p>
+  <p>Jl. Cibolerang No.105, Bandung, Jawa Barat</p>
+  <p>Email: hello@ncharm.id &nbsp;|&nbsp; Telp: 0819-1827-2127</p>
+  <p>Instagram: @ncharm.store</p>
+  <p>&copy; 2026 Toko N'Charm. All rights reserved.</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

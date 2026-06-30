@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>N'Charm Store</title>
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- ===== Google Analytics (DUMMY) =====
+       Ganti G-XXXXXXXXXX dengan Measurement ID GA4 asli saat go-live.
+       Metrik yang dipantau: page_view, bounce rate, add_to_cart,
+       view_item, search, begin_checkout, purchase (conversion rate),
+       average order value. Lihat README.md bagian "Rencana Analytics". -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Toko N'Charm</div>
+  <nav>
+    <a href="index.html#beranda">Beranda</a>
+    <a href="index.html#produk">Produk</a>
+    <a href="index.html#kategori">Kategori</a>
+    <a href="index.html#footer">Kontak</a>
+  </nav>
+  <button class="cart-btn" onclick="toggleCart(true)">🛒 Keranjang (<span id="cart-count">0</span>)</button>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="beranda">
+  <img src="images/poto logo.jpeg" alt="N'Charm Banner" class="hero-img" />
+  <h1>Hallo Sobat N'Charm!!! 🌸<br>Selamat Datang Di Toko Online Kami</h1>
+  <p>Temukan Keycharm & Strap Handphone Tergemas Kamu 💖</p>
+  <a href="#produk" class="btn-hero">Belanja Sekarang</a>
+</section>
+
+<!-- Search Bar -->
+<div class="search-bar" role="search">
+  <input type="text" id="searchInput" class="search-bar__input" placeholder="Cari aksesoris impianmu…" aria-label="Cari produk" />
+  <button class="search-bar__btn" id="searchBtn" aria-label="Cari">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+  </button>
+</div>
+
+<!-- KATEGORI -->
+<section class="kategori-section" id="kategori">
+  <h2>Kategori 🎀</h2>
+  <div class="kategori-list">
+    <div class="kat-card active" onclick="filterProduct('semua', this)"><span>🛍️</span><p>Semua Produk</p></div>
+    <div class="kat-card" onclick="filterProduct('keycharm', this)"><span>🔑</span><p>Keycharm</p></div>
+    <div class="kat-card" onclick="filterProduct('strap-handphone', this)"><span>📱</span><p>Strap Handphone</p></div>
+    <div class="kat-card" onclick="filterProduct('resin-keycharm', this)"><span>✨</span><p>Resin Keycharm</p></div>
+  </div>
+</section>
+
+<!-- PRODUK -->
+<section id="produk">
+  <h2>PRODUCT 🌷</h2>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProduct('semua', this)">Semua</button>
+    <button class="filter-btn" onclick="filterProduct('keycharm', this)">Keycharm</button>
+    <button class="filter-btn" onclick="filterProduct('strap-handphone', this)">Strap Handphone</button>
+    <button class="filter-btn" onclick="filterProduct('resin-keycharm', this)">Resin Keycharm</button>
+  </div>
+
+  <div class="produk-grid" id="produk-grid"></div>
+  <p id="empty-state" class="empty-state" style="display:none;">Yah, produk yang kamu cari tidak ditemukan 🥺 Coba kata kunci lain ya!</p>
+</section>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- CART OVERLAY + DRAWER -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart(false)"></div>
+<aside class="cart-drawer" id="cart-drawer">
+  <div class="cart-drawer-head">
+    <h3>🛒 Keranjang Belanja</h3>
+    <button class="cart-close" onclick="toggleCart(false)" aria-label="Tutup">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span>Total</span>
+      <strong id="cart-total">Rp 0</strong>
+    </div>
+    <a href="checkout.html" class="btn-checkout" id="checkout-btn">Checkout Sekarang</a>
+  </div>
+</aside>
+
+<!-- MODAL DETAIL PRODUK -->
+<div class="detail-modal" id="detail-modal">
+  <div class="detail-modal-box">
+    <button class="detail-close" onclick="toggleDetail(false)" aria-label="Tutup">✕</button>
+    <img id="detail-img" src="" alt="" />
+    <div class="detail-content">
+      <h3 id="detail-nama"></h3>
+      <div class="rating" id="detail-rating"></div>
+      <p id="detail-deskripsi"></p>
+      <div class="harga-row">
+        <div>
+          <div class="harga-old" id="detail-harga-lama" style="display:none;"></div>
+          <div class="harga" id="detail-harga"></div>
+        </div>
+        <button id="detail-addcart">+ Keranjang</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <p><strong>Toko N'Charm</strong></p>
+  <p>Jl. Cibolerang No.105, Bandung, Jawa Barat</p>
+  <p>Email: hello@ncharm.id &nbsp;|&nbsp; Telp: 0819-1827-2127</p>
+  <p>Instagram: @ncharm.store</p>
+  <p><a href="README.md" style="color:#fff;text-decoration:underline;">Business Overview</a></p>
+  <p>&copy; 2026 Toko N'Charm. All rights reserved.</p>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+  // Render kartu produk dari data PRODUCTS (js/script.js) agar konsisten dgn cart & detail modal
+  function renderProducts() {
+    const grid = document.getElementById('produk-grid');
+    grid.innerHTML = PRODUCTS.map(p => {
+      const badgeClass = p.badge === 'Baru' ? 'badge-new' : (p.badge === 'Diskon' ? 'badge-sale' : 'badge-popular');
+      const katLabel = p.kategori === 'keycharm' ? 'Keycharm' : (p.kategori === 'strap-handphone' ? 'Strap Handphone' : 'Resin Keycharm');
+      return `
+      <div class="produk-card" data-cat="${p.kategori}">
+        <div class="card-img-wrap" onclick="openDetail(${p.id})" style="cursor:pointer;">
+          <img src="${p.img}" alt="${p.nama}" />
+          <span class="badge ${badgeClass}">${p.badge}</span>
+          <span class="cat-tag">${katLabel}</span>
+        </div>
+        <div class="info">
+          <div class="nama" onclick="openDetail(${p.id})" style="cursor:pointer;">${p.nama}</div>
+          <div class="deskripsi">${p.deskripsi}</div>
+          <div class="rating">★ ${p.rating}</div>
+          <div class="harga-row">
+            <div>
+              ${p.hargaLama ? `<div class="harga-old">Rp ${p.hargaLama.toLocaleString('id-ID')}</div>` : ''}
+              <div class="harga">Rp ${p.harga.toLocaleString('id-ID')}</div>
+            </div>
+            <button onclick="addCart(${p.id})">+ Keranjang</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  renderProducts();
+</script>
+
+</body>
+</html>
